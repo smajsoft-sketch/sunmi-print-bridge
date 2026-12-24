@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <queries>
+        <package android:name="woyou.aidlservice.jiuiv5" />
+    </queries>
+
     <application
         android:allowBackup="false"
         android:label="SunmiPrintBridge"
@@ -20,7 +24,9 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="sunmiprint" />
+                <data
+                    android:scheme="sunmiprint"
+                    android:host="receipt" />
             </intent-filter>
         </activity>
     </application>
