@@ -1,6 +1,8 @@
 package com.kiosk.printbridge;
 
 import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -80,6 +82,23 @@ public class PrintActivity extends Activity {
 
     private void printReceipt(SunmiPrinterService service, String jsonString) throws Exception {
         JSONObject data = new JSONObject(jsonString);
+
+        String imageBase64 = data.optString("image", "");
+        if (!imageBase64.isEmpty()) {
+            int comma = imageBase64.indexOf(',');
+            if (comma >= 0) {
+                imageBase64 = imageBase64.substring(comma + 1);
+            }
+            byte[] imgBytes = Base64.decode(imageBase64, Base64.DEFAULT);
+            Bitmap bmp = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.length);
+            if (bmp == null) {
+                throw new IllegalArgumentException("Neispravna slika etikete");
+            }
+            service.printBitmap(bmp, null);
+            service.lineWrap(3, null);
+            showToast("Etiketa odstampana");
+            return;
+        }
 
         String brand = data.optString("brand", "POPIS");
         String title = data.optString("title", "ARTIKAL");
