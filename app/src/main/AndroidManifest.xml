@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://android.com">
 
     <queries>
         <package android:name="woyou.aidlservice.jiuiv5" />
@@ -9,17 +9,15 @@
         android:allowBackup="false"
         android:label="SunmiPrintBridge"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.NoDisplay">
+        android:theme="@android:style/Theme.Translucent.NoTitleBar">
 
-        <!-- This activity has NO UI — it receives the intent, prints, and closes -->
         <activity
             android:name=".PrintActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
-            android:theme="@android:style/Theme.NoDisplay">
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
 
-            <!-- Handle sunmiprint:// URLs from Chrome -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
